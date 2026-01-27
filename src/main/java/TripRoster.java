@@ -29,7 +29,7 @@ public class TripRoster {
         return null;
     }
 
-    public String applyPayment(Student student, Payment payment) {
+    public String applyPayment(Payment payment) {
         // TODO
         return null;
     }
