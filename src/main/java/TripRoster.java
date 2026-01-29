@@ -79,7 +79,11 @@ public class TripRoster {
 
     public double getTotalPaid() {
         // TODO
-        return 0;
+        double sum = 0;
+        for(Student s : roster){
+            sum += s.getPaid();
+        }
+        return sum;
     }
 
     public boolean allStudentsPaid(double costPerStudent) {
