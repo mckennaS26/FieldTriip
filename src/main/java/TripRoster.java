@@ -8,30 +8,73 @@ public class TripRoster {
 
     public TripRoster(int capacity) {
         // TODO
+        roster = new ArrayList<>();
+        this.capacity = capacity;
     }
 
     public int getCount() {
         // TODO
+        return roster.size();
     }
 
     public String addStudent(String name) {
         // TODO
-        return null;
+        if(name == null){
+            return "Invalid Name";
+        }else if (getCount() == capacity){
+            return "Roster Full";
+        }
+        for(Student s : roster) {
+            if (s.getName().equals(name)) {
+                return "Duplicate Student";
+            }
+
+
+        }
+        roster.add(new Student(name));
+        return "Added " + name;
     }
 
     public String removeStudent(String name) {
         // TODO
+        int i = -1;
+        for(Student s : roster){
+            if(s.getName().equals(name)){
+                i =  roster.indexOf(name);
+            }else{
+                 return "Student Not Found";
+            }
+
+            roster.remove(i);
+            return "Removed " + name;
+        }
+
         return null;
     }
 
     public Student findStudent(String name) {
         // TODO
+        for(Student s : roster){
+            if(s.getName().equals(name)){
+                return s;
+            }
+
+        }
         return null;
     }
 
     public String applyPayment(Payment payment) {
         // TODO
-        return null;
+
+        if(payment.getAmount() <= 0){
+            return "Invalid Payment";
+        }
+        Student s = findStudent(payment.getStudentName());
+        if(s == null){
+            return "Student Not Found";
+        }
+        s.addPayment(payment.getAmount());
+        return "Paid " + s.getName() + " $" + payment.getAmount() + ", total $" + s.getPaid();
     }
 
     public double getTotalPaid() {
@@ -46,5 +89,6 @@ public class TripRoster {
 
     public void clear() {
         // TODO
+        roster.clear();
     }
 }

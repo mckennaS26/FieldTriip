@@ -7,20 +7,23 @@ public class Trip {
 
     public Trip(String destination, double costPerStudent, int capacity) {
         // TODO
+        this.destination = destination;
+        this.costPerStudent = costPerStudent;
+        this.capacity = capacity;
     }
 
     public String getDestination() {
         // TODO
-        return null;
+        return destination;
     }
 
     public double getCostPerStudent() {
         // TODO
-        return 0;
+        return costPerStudent;
     }
 
     public int getCapacity() {
         // TODO
-        return 0;
+        return capacity;
     }
 }

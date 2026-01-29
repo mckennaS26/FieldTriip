@@ -6,15 +6,17 @@ public class Payment {
 
     public Payment(String studentName, double amount) {
         // TODO
+         this.studentName = studentName;
+         this.amount = amount;
     }
 
     public String getStudentName() {
         // TODO
-        return null;
+        return studentName;
     }
 
     public double getAmount() {
         // TODO
-        return 0.0;
+        return amount;
     }
 }
